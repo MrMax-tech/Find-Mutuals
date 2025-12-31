@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaConnect | Find Mutuals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF3E8B;
+            --secondary: #6C5CE7;
+            --accent: #00CEC9;
+            --dark: #2D3436;
+            --light: #FDFDFD;
+            --gradient: linear-gradient(135deg, #FF3E8B 0%, #6C5CE7 100%);
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #F8F9FA;
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: var(--dark);
+            font-weight: 300;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .search-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin: 0 auto 40px;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .input-field:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,206,201,0.2);
+        }
+        
+        .btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(108,92,231,0.3);
+            width: auto;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(108,92,231,0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .results-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .results-column {
+            flex: 1;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .results-column:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .left-column {
+            border-top: 5px solid var(--primary);
+        }
+        
+        .right-column {
+            border-top: 5px solid var(--accent);
+        }
+        
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .left-column h2 {
+            color: var(--primary);
+        }
+        
+        .right-column h2 {
+            color: var(--accent);
+        }
+        
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .left-column h2::before {
+            background: var(--primary);
+        }
+        
+        .right-column h2::before {
+            background: var(--accent);
+        }
+        
+        .user-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #F8F9FA;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+        
+        .user-item:hover {
+            background: #F1F3F5;
+            transform: translateX(5px);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-weight: bold;
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .username {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .mutual-count {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .no-results {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+            font-style: italic;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .results-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">InstaConnect</div>
+            <div class="tagline">Discover your shared connections on Instagram</div>
+        </header>
+        
+        <div class="search-card">
+            <h1>Find Mutual Connections</h1>
+            <div class="input-group">
+                <input type="text" class="input-field" id="firstPerson" placeholder="First username">
+                <input type="text" class="input-field" id="secondPerson" placeholder="Second username">
+            </div>
+            <button class="btn" id="findBtn" onclick="findMutuals()">Find Mutuals</button>
+        </div>
+        
+        <div class="results-container" id="resultsContainer" style="display: none;">
+            <div class="results-column left-column">
+                <h2>Following in Common</h2>
+                <ul class="user-list" id="followingMutuals">
+                    <div class="no-results">Search to see mutual follows</div>
+                </ul>
+            </div>
+            
+            <div class="results-column right-column">
+                <h2>Followers in Common</h2>
+                <ul class="user-list" id="followersMutuals">
+                    <div class="no-results">Search to see mutual followers</div>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            © 2023 InstaConnect | Not affiliated with Instagram
+        </footer>
+    </div>
+    
+    <script>
+        // Mock API data - different results based on input combinations
+        const mockData = {
+            "user1+user2": {
+                following: [
+                    { username: 'travel_enthusiast', mutuals: 24 },
+                    { username: 'foodie_adventures', mutuals: 18 },
+                    { username: 'photography_lover', mutuals: 32 }
+                ],
+                followers: [
+                    { username: 'john_doe', mutuals: 15 },
+                    { username: 'jane_smith', mutuals: 22 }
+                ]
+            },
+            "userA+userB": {
+                following: [
+                    { username: 'tech_reviews', mutuals: 8 },
+                    { username: 'gaming_central', mutuals: 12 }
+                ],
+                followers: [
+                    { username: 'alex_wanderer', mutuals: 7 },
+                    { username: 'sam_photography', mutuals: 19 }
+                ]
+            },
+            "default": {
+                following: [
+                    { username: 'fitness_guru', mutuals: 12 },
+                    { username: 'music_lover', mutuals: 9 },
+                    { username: 'bookworm', mutuals: 5 }
+                ],
+                followers: [
+                    { username: 'travel_buddy', mutuals: 14 },
+                    { username: 'food_critic', mutuals: 8 }
+                ]
+            }
+        };
+
+        function findMutuals() {
+            const person1 = document.getElementById('firstPerson').value.trim().toLowerCase();
+            const person2 = document.getElementById('secondPerson').value.trim().toLowerCase();
+            const resultsContainer = document.getElementById('resultsContainer');
+            const findBtn = document.getElementById('findBtn');
+            
+            if (!person1 || !person2) {
+                alert('Please enter both Instagram usernames');
+                return;
+            }
+            
+            // Show loading state
+            resultsContainer.style.display = 'flex';
+            findBtn.disabled = true;
+            findBtn.innerHTML = '<span class="loading"></span> Searching...';
+            
+            document.getElementById('followingMutuals').innerHTML = '<div class="no-results">Loading mutual follows...</div>';
+            document.getElementById('followersMutuals').innerHTML = '<div class="no-results">Loading mutual followers...</div>';
+            
+            // Simulate API call with timeout
+            setTimeout(() => {
+                // Get mock data based on input
+                const combo = `${person1}+${person2}`;
+                let data;
+                
+                if (mockData[combo]) {
+                    data = mockData[combo];
+                } else if (person1 === 'instagram' || person2 === 'instagram') {
+                    // Special case for instagram username
+                    data = {
+                        following: [
+                            { username: 'kevin', mutuals: 42 },
+                            { username: 'mike', mutuals: 38 },
+                            { username: 'sarah', mutuals: 29 }
+                        ],
+                        followers: [
+                            { username: 'official_page', mutuals: 56 },
+                            { username: 'verified_user', mutuals: 34 }
+                        ]
+                    };
+                } else {
+                    data = mockData["default"];
+                }
+                
+                // Display following in common
+                const followingList = document.getElementById('followingMutuals');
+                if (data.following.length > 0) {
+                    followingList.innerHTML = '';
+                    data.following.forEach(user => {
+                        const li = document.createElement('li');
+                        li.className = 'user-item';
+                        li.innerHTML = `
+                            <div class="user-avatar">${user.username.charAt(0).toUpperCase()}</div>
+                            <div class="user-info">
+                                <div class="username">${user.username}</div>
+                                <div class="mutual-count">${user.mutuals} mutual connections</div>
+                            </div>
+                        `;
+                        followingList.appendChild(li);
+                    });
+                } else {
+                    followingList.innerHTML = '<div class="no-results">No mutual follows found</div>';
+                }
+                
+                // Display followers in common
+                const followersList = document.getElementById('followersMutuals');
+                if (data.followers.length > 0) {
+                    followersList.innerHTML = '';
+                    data.followers.forEach(user => {
+                        const li = document.createElement('li');
+                        li.className = 'user-item';
+                        li.innerHTML = `
+                            <div class="user-avatar">${user.username.charAt(0).toUpperCase()}</div>
+                            <div class="user-info">
+                                <div class="username">${user.username}</div>
+                                <div class="mutual-count">${user.mutuals} mutual connections</div>
+                            </div>
+                        `;
+                        followersList.appendChild(li);
+                    });
+                } else {
+                    followersList.innerHTML = '<div class="no-results">No mutual followers found</div>';
+                }
+                
+                // Reset button
+                findBtn.disabled = false;
+                findBtn.textContent = 'Find Mutuals';
+                
+            }, 1500); // Simulate network delay
+        }
+    </script>
+</body>
+</html>
